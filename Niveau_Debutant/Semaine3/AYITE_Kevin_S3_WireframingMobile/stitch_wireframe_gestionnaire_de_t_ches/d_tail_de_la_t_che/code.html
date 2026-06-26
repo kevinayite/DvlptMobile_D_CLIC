@@ -1,0 +1,210 @@
+<!DOCTYPE html><html class="light" lang="fr" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+        }
+        /* Custom scrollbar for wireframe aesthetic */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #000;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e2e2e2",
+                    "primary-fixed": "#e2e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dadada",
+                    "primary-container": "#1b1b1b",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-surface": "#1a1c1c",
+                    "secondary-container": "#e1dfdf",
+                    "surface-container-low": "#f3f3f4",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "surface-tint": "#5e5e5e",
+                    "surface": "#f9f9f9",
+                    "inverse-surface": "#2f3131",
+                    "on-primary-fixed": "#1b1b1b",
+                    "on-secondary-fixed-variant": "#464747",
+                    "on-background": "#1a1c1c",
+                    "secondary-fixed": "#e4e2e2",
+                    "on-secondary-container": "#626262",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-surface-variant": "#4c4546",
+                    "outline": "#7e7576",
+                    "primary": "#000000",
+                    "secondary": "#5e5e5e",
+                    "inverse-on-surface": "#f0f1f1",
+                    "surface-variant": "#e2e2e2",
+                    "inverse-primary": "#c6c6c6",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "tertiary-container": "#1a1c1c",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "background": "#f9f9f9",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#c7c6c6",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "tertiary": "#000000",
+                    "outline-variant": "#cfc4c5",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#848484",
+                    "on-primary-fixed-variant": "#474747",
+                    "surface-bright": "#f9f9f9",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-container": "#838484",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "xl": "32px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "gutter-mobile": "12px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center">
+<!-- TopAppBar Container -->
+<header class="w-full top-0 sticky z-40 bg-surface-container-lowest border-b border-primary flex items-center px-margin-mobile h-14">
+<button aria-label="Retour" class="mr-md text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary truncate">Détails de la tâche</h1>
+</header>
+<!-- Main Content Area -->
+<main class="w-full max-w-md px-margin-mobile pt-lg pb-xl flex-grow">
+<!-- Detail Card -->
+<div class="bg-white border border-primary p-md mb-lg">
+<!-- Header Section -->
+<div class="flex flex-col gap-sm mb-lg">
+<div class="flex justify-between items-start">
+<span class="bg-surface-container-highest px-sm py-xs font-label-md text-label-md text-on-surface uppercase tracking-wider">
+                        En cours
+                    </span>
+<span class="font-label-sm text-label-sm text-secondary">ID: 4829</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary leading-tight">
+                    Finaliser le design system low-fidelity
+                </h2>
+</div>
+<!-- Description -->
+<div class="mb-xl">
+<h3 class="font-label-md text-label-md text-secondary mb-xs uppercase tracking-tight">Description</h3>
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                    Il est impératif de documenter l'ensemble des tokens visuels pour le projet TaskFlow. 
+                    Cela inclut la définition des bordures de 1px, la grille de 4px, et l'usage exclusif 
+                    du noir et blanc pour maintenir une clarté structurelle maximale sans bruits visuels.
+                </p>
+</div>
+<!-- Metadata Rules -->
+<div class="border-t border-surface-container-highest pt-md space-y-md">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">calendar_today</span>
+<span class="font-body-md text-body-md text-on-surface">Échéance : 24 Mai</span>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">priority_high</span>
+<span class="font-body-md text-body-md text-on-surface">Priorité : Haute</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons Section -->
+<div class="flex flex-col gap-md">
+<!-- Primary Action -->
+<button class="w-full h-12 bg-primary text-on-primary border-[1.5px] border-primary font-label-md text-label-md flex items-center justify-center gap-sm active:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Marquer comme terminée
+            </button>
+<div class="grid grid-cols-2 gap-md">
+<!-- Secondary Action -->
+<button class="w-full h-12 bg-white text-primary border-[1.5px] border-primary font-label-md text-label-md flex items-center justify-center gap-sm active:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">edit</span>
+                    Modifier
+                </button>
+<!-- Danger Action -->
+<button class="w-full h-12 bg-white text-error border-[1.5px] border-error font-label-md text-label-md flex items-center justify-center gap-sm active:bg-error-container transition-colors">
+<span class="material-symbols-outlined">delete</span>
+                    Supprimer
+                </button>
+</div>
+</div>
+<!-- Contextual Visual Element (Bento-like hint) -->
+<div class="mt-xl grid grid-cols-2 gap-sm">
+
+
+</div>
+</main>
+<!-- Interactive Layer Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => {
+                    btn.classList.add('scale-95');
+                });
+                btn.addEventListener('mouseup', () => {
+                    btn.classList.remove('scale-95');
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.classList.remove('scale-95');
+                });
+            });
+        });
+    </script>
+
+
+</body></html>

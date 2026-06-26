@@ -1,0 +1,204 @@
+<!DOCTYPE html><html class="light" lang="fr"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for wireframe look */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f9f9f9; }
+        ::-webkit-scrollbar-thumb { background: #000000; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed": "#e2e2e2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "primary-container": "#1b1b1b",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-surface": "#1a1c1c",
+                        "secondary-container": "#e1dfdf",
+                        "surface-container-low": "#f3f3f4",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "surface-tint": "#5e5e5e",
+                        "surface": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "on-primary-fixed": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-background": "#1a1c1c",
+                        "secondary-fixed": "#e4e2e2",
+                        "on-secondary-container": "#626262",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-surface-variant": "#4c4546",
+                        "outline": "#7e7576",
+                        "primary": "#000000",
+                        "secondary": "#5e5e5e",
+                        "inverse-on-surface": "#f0f1f1",
+                        "surface-variant": "#e2e2e2",
+                        "inverse-primary": "#c6c6c6",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "tertiary-container": "#1a1c1c",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "tertiary": "#000000",
+                        "outline-variant": "#cfc4c5",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#848484",
+                        "on-primary-fixed-variant": "#474747",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#838484",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "gutter-mobile": "12px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopAppBar (Mapped from JSON) -->
+<header class="bg-surface-container-lowest border-b border-primary w-full top-0 sticky z-50 flex items-center px-margin-mobile h-14">
+<button class="mr-4 active:bg-surface-container-highest transition-colors h-10 w-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary">Nouvelle tâche</h1>
+</header>
+<main class="max-w-md mx-auto px-margin-mobile pt-lg pb-xl">
+<!-- Instructional Header -->
+<div class="mb-lg">
+<p class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-xs">Architecture</p>
+<div class="h-1 w-12 bg-primary"></div>
+</div>
+<!-- Form Section -->
+<form class="space-y-lg" onsubmit="event.preventDefault()">
+<!-- Task Name -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-primary" for="task-name">Nom de la tâche</label>
+<input class="w-full h-12 bg-surface-container-lowest border border-primary px-md text-body-lg focus:ring-0 focus:outline-none focus:bg-surface-container-low transition-colors placeholder:text-secondary-fixed-dim" id="task-name" placeholder="Ex: Finaliser le rapport trimestriel" type="text">
+</div>
+<!-- Task Description -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-primary" for="task-desc">Description</label>
+<textarea class="w-full bg-surface-container-lowest border border-primary p-md text-body-md focus:ring-0 focus:outline-none focus:bg-surface-container-low transition-colors placeholder:text-secondary-fixed-dim resize-none" id="task-desc" placeholder="Détails supplémentaires..." rows="4"></textarea>
+</div>
+<!-- Due Date -->
+<div class="space-y-sm">
+<label class="font-label-md text-label-md text-primary" for="task-date">Date d'échéance</label>
+<div class="relative">
+<input class="w-full h-12 bg-surface-container-lowest border border-primary px-md text-body-lg focus:ring-0 focus:outline-none focus:bg-surface-container-low transition-colors appearance-none" id="task-date" type="date">
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary pointer-events-none" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+<!-- Separator -->
+<hr class="border-t border-surface-container-highest my-lg">
+<!-- Metadata / Category Chips (Optional but contextually relevant for high-end wireframe) -->
+<div class="space-y-sm">
+<span class="font-label-md text-label-md text-secondary">Priorité</span>
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-xs bg-primary text-on-primary font-label-md text-label-md border border-primary">Haute</button>
+<button class="px-md py-xs bg-surface-container-lowest text-primary font-label-md text-label-md border border-primary hover:bg-surface-container-low transition-colors">Moyenne</button>
+<button class="px-md py-xs bg-surface-container-lowest text-primary font-label-md text-label-md border border-primary hover:bg-surface-container-low transition-colors">Basse</button>
+</div>
+</div>
+<!-- Actions Container -->
+<div class="pt-xl flex flex-col gap-sm">
+<button class="w-full h-14 bg-primary text-on-primary font-headline-md text-headline-md flex items-center justify-center border-[1.5px] border-primary active:scale-[0.98] transition-transform" type="submit">
+                    Enregistrer la tâche
+                </button>
+<button class="w-full h-14 bg-surface-container-lowest text-primary font-headline-md text-headline-md flex items-center justify-center border-[1.5px] border-primary active:bg-surface-container-low transition-colors" type="button">
+                    Annuler
+                </button>
+</div>
+</form>
+<!-- Low-Fidelity Decorative Elements -->
+<div class="mt-xl opacity-20 select-none pointer-events-none">
+<div class="grid grid-cols-4 gap-xs h-1">
+<div class="bg-primary"></div>
+<div class="bg-primary"></div>
+<div class="bg-primary"></div>
+<div class="bg-primary"></div>
+</div>
+<p class="font-label-sm text-label-sm mt-xs text-center">VERSION 0.1 ARCHIVE - FLOW_ADD_TASK</p>
+</div>
+</main>
+<!-- Bottom Navigation Suppressed as per instructions (Task-Focused screen) -->
+<script>
+        // Micro-interactions for the form fields
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('translate-x-1');
+                input.parentElement.style.transition = 'transform 0.2s ease';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('translate-x-1');
+            });
+        });
+
+        // Simple button press feedback
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.style.opacity = '0.7';
+            });
+            btn.addEventListener('touchend', () => {
+                btn.style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>
