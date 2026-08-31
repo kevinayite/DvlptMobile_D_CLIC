@@ -1,0 +1,52 @@
+// Cette fonction retourne un Stream de nombres décimaux (double).
+// async* permet de créer un Stream asynchrone.
+// yield permet d'envoyer les notes une par une.
+Stream<double> streamNotes(List<double> notes) async* {
+  // On parcourt la liste des notes une par une.
+  for (var note in notes) {
+    // On attend 500 millisecondes avant d'envoyer chaque note.
+    await Future.delayed(Duration(milliseconds: 500));
+
+    // On envoie la note actuelle dans le Stream.
+    yield note;
+  }
+}
+
+// Fonction principale asynchrone.
+Future<void> main() async {
+  // Liste des notes de l'étudiant.
+  var notes = [12.5, 15.0, 9.0, 17.5, 14.0];
+
+  // Variable qui va contenir la somme des notes.
+  double somme = 0;
+
+  // Compteur du nombre de notes reçues.
+  int count = 0;
+
+  // await for permet de recevoir les valeurs du Stream
+  // une par une, au fur et à mesure qu'elles sont disponibles.
+  await for (var note in streamNotes(notes)) {
+    // On augmente le nombre de notes reçues.
+    count++;
+
+    // On ajoute la note actuelle à la somme.
+    somme += note;
+
+    // Calcul de la moyenne courante.
+    double moyenne = somme / count;
+
+    // Affichage de la note et de la moyenne actuelle.
+    // toStringAsFixed(1) garde 1 chiffre après la virgule.
+    print(
+      "Note $count: $note/20 "
+      "(moyenne courante: ${moyenne.toStringAsFixed(1)})",
+    );
+  }
+
+  // Lorsque toutes les notes ont été reçues,
+  // on calcule et affiche la moyenne finale.
+  // toStringAsFixed(2) garde 2 chiffres après la virgule.
+  print(
+    "Moyenne finale: ${(somme / count).toStringAsFixed(2)}/20",
+  );
+}
